@@ -1,0 +1,53 @@
+/* The Last Light of Gull Rock — page chrome around the canvas. The game itself
+   draws everything (scene, character, dialogue, inventory) on the canvas. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1526;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(120% 100% at 50% 0%, #16233d 0%, #0d1526 70%);
+}
+
+#game {
+  display: block;
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  cursor: default;
+  touch-action: none;
+  box-shadow: 0 0 0 1px #2a3a55, 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.72);
+  color: #c9d6ea;
+  font: 12px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+}
